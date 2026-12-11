@@ -1,0 +1,32 @@
+{
+  "eval_id": 4,
+  "eval_name": "docs-reorganize-categorize",
+  "prompt": "项目 /tmp/init-docs-test/eval-4 已经跑了一段时间了，docs/ 目录里各种文档散落了一堆（有架构设计、API 文档、部署说明、几个调研笔记、缓存方案、性能优化等），全在 docs/ 根目录下没有分类。docs/README.md 倒是注册了，但没分类很乱。先运行 check-index 检查一下完整性，然后整理分类到子目录里，再更新索引让文档更有条理。",
+  "assertions": [
+    {
+      "name": "runs-check-index",
+      "description": "运行了 check-index 检查",
+      "assert": "output_contains"
+    },
+    {
+      "name": "creates-subdirectories",
+      "description": "创建了分类子目录",
+      "assert": "directory_created"
+    },
+    {
+      "name": "moves-docs-to-categories",
+      "description": "文档被移动到了对应的子目录",
+      "assert": "file_moved"
+    },
+    {
+      "name": "updates-readme-index",
+      "description": "更新了 docs/README.md 索引反映新的分类结构",
+      "assert": "file_contains_pattern"
+    },
+    {
+      "name": "check-index-passes",
+      "description": "整理后 check-index 检查通过",
+      "assert": "check_index_passes"
+    }
+  ]
+}

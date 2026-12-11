@@ -1,0 +1,4 @@
+interface:
+  display_name: "T3 Code AI 团队启动"
+  short_description: "支持二人轻量小队（主负责 + 助理）与完整多岗位团队启动，职责文档化沉淀并按简短通知协作"
+  default_prompt: "使用 $t3-team-boot 帮我启动 AI 团队（二人小队拉助理，或完整项目团队），将角色职责沉淀到 roles/ 文档并建立简短通知协作。"

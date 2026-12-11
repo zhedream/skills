@@ -1,0 +1,9 @@
+{
+  "name": "data-center",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "check:docs": "node docs/check-index.mjs"
+  },
+  "dependencies": { "vue": "^3.5.0" }
+}

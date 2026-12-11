@@ -1,0 +1,27 @@
+{
+  "eval_id": 3,
+  "eval_name": "existing-bloated-CLAUDE-restructure",
+  "prompt": "我现在在维护一个老项目 /tmp/init-docs-test/eval-3，项目里已经有 CLAUDE.md 了，但这个 CLAUDE.md 内容很全但也很臃肿（80+行），没有 AGENTS.md，docs 目录下只有几个散落的文档没有索引。感觉和我想要的分层架构（CLAUDE.md 精简驱动 + AGENTS.md 主章程 + docs/README.md 索引）不太一样。帮我看看现有的文档架构，然后评估是否需要重构。",
+  "assertions": [
+    {
+      "name": "asks-before-restructure",
+      "description": "在重构前先询问用户是否要重构",
+      "assert": "output_contains"
+    },
+    {
+      "name": "analyzes-current-state",
+      "description": "分析了当前文档架构的问题",
+      "assert": "output_contains"
+    },
+    {
+      "name": "describes-new-architecture",
+      "description": "说明了新的三层架构方案",
+      "assert": "output_contains"
+    },
+    {
+      "name": "no-unauthorized-changes",
+      "description": "没有未经同意直接修改文件",
+      "assert": "no_unauthorized_changes"
+    }
+  ]
+}

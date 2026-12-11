@@ -1,0 +1,16 @@
+# OS & editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Never commit local secrets or private MCP credentials
+.env
+.env.*
+*.local
+*.secret*
+*.key
+*.pem

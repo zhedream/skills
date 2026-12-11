@@ -1,0 +1,37 @@
+{
+  "eval_id": 2,
+  "eval_name": "old-express-project-migrate",
+  "prompt": "接手了一个旧的 Node.js Express + JavaScript 后端项目，在 /tmp/init-docs-test/eval-2 下面。项目已经跑了一年了，但什么文档都没有，只有代码。README.md 只有两行。我想按照 CLAUDE.md + AGENTS.md + docs/ 的体系来整理文档，这样后续开发和 AI 协作都方便。帮我看看项目结构，然后初始化这个文档架构。",
+  "assertions": [
+    {
+      "name": "creates-CLAUDE-md",
+      "description": "CLAUDE.md 已创建",
+      "assert": "file_exists"
+    },
+    {
+      "name": "creates-AGENTS-md",
+      "description": "AGENTS.md 已创建",
+      "assert": "file_exists"
+    },
+    {
+      "name": "creates-docs-README",
+      "description": "docs/README.md 已创建",
+      "assert": "file_exists"
+    },
+    {
+      "name": "has-project-structure",
+      "description": "AGENTS.md 包含项目结构树",
+      "assert": "file_contains_pattern"
+    },
+    {
+      "name": "has-tech-stack",
+      "description": "包含项目技术栈描述",
+      "assert": "file_contains_pattern"
+    },
+    {
+      "name": "documents-existing-code",
+      "description": "文档基于现有代码结构生成（提及 Express / routes / controllers）",
+      "assert": "file_contains_pattern"
+    }
+  ]
+}

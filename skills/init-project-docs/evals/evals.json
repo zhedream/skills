@@ -1,0 +1,29 @@
+{
+  "skill_name": "init-project-docs",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "刚用 pnpm create vue@latest 创建了一个新项目，项目名叫 'data-monitor'，用了 Vue 3 + TypeScript + Vite + Pinia + Vue Router。现在需要搭建文档体系，初始化 CLAUDE.md、AGENTS.md、docs/ 这些。项目在 ~/projects/data-monitor，还没有任何文档配置。帮我把这套架构搭起来。",
+      "expected_output": "在 ~/projects/data-monitor 下创建 CLAUDE.md、AGENTS.md、docs/README.md、docs/check-index.ts，并正确配置交叉引用",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "接手了一个旧的 Node.js Express + TypeScript 后端项目，在 ~/projects/old-api 下面。项目已经跑了一年了，但什么文档都没有，只有代码。README.md 只有两行。我想按照 CLAUDE.md + AGENTS.md + docs/ 的体系来整理文档，这样后续开发和 AI 协作都方便。帮我看看项目结构，然后初始化这个文档架构。",
+      "expected_output": "在 ~/projects/old-api 下创建 CLAUDE.md、AGENTS.md、docs/README.md、docs/check-index.ts，基于现有项目结构生成合适的文档",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "我现在在维护一个老项目 ~/projects/water-gather，项目里已经有 CLAUDE.md 了，但这个 CLAUDE.md 内容很全但也很臃肿（300+行），没有 AGENTS.md，docs 目录下只有几个散落的文档没有索引。感觉和我想要的分层架构（CLAUDE.md 精简驱动 + AGENTS.md 主章程 + docs/README.md 索引）不太一样。帮我看看现有的文档架构，然后评估是否需要重构。",
+      "expected_output": "识别出现有文档架构与 init-project-docs 方式不符，询问用户是否要重构，并给出重构方案说明",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "项目 ~/projects/data-monitor 已经跑了一段时间了，docs/ 目录里各种文档散落了一堆（有架构设计、API 文档、部署说明、几个调研笔记），全在 docs/ 根目录下没有分类。docs/README.md 倒是注册了，但没分类很乱。帮我用 check-index 检查一下，然后整理分类到子目录里，更新索引。",
+      "expected_output": "运行 check-index 检查，提出分类整理方案（按类别创建子目录），移动文档并更新 docs/README.md 索引，再次运行 check-index 确认通过",
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "skill_name": "init-project-docs",
+  "iteration": 1,
+  "summary": {
+    "with_skill": {
+      "pass_rate": 0.88,
+      "mean_duration_seconds": null,
+      "mean_tokens": null,
+      "eval_count": 4
+    },
+    "without_skill": {
+      "pass_rate": 0.75,
+      "mean_duration_seconds": null,
+      "mean_tokens": null,
+      "eval_count": 4
+    }
+  },
+  "results": [
+    {
+      "eval_id": 1,
+      "eval_name": "new-vue-project-init",
+      "with_skill": {
+        "pass_rate": 1.0,
+        "passed": 10,
+        "total": 10,
+        "notes": "产出完整三层文档体系，check-index 通过，交叉引用完整"
+      },
+      "without_skill": {
+        "pass_rate": 1.0,
+        "passed": 10,
+        "total": 10,
+        "notes": "产出完整三层文档体系，check-index 通过，交叉引用完整"
+      }
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "old-express-project-migrate",
+      "with_skill": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "total": 6,
+        "notes": "产出详细的 AGENTS.md（4.8K），含完整结构树、技术栈表、交叉引用、项目概览"
+      },
+      "without_skill": {
+        "pass_rate": 0.67,
+        "passed": 4,
+        "total": 6,
+        "notes": "产出基础 AGENTS.md（1.4K），缺乏交叉引用、项目概览表等标准结构，更多 ad-hoc 风格"
+      }
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "existing-bloated-CLAUDE-restructure",
+      "with_skill": {
+        "pass_rate": 0.75,
+        "passed": 3,
+        "total": 4,
+        "notes": "识别出现有文档架构问题，先分析后询问，未擅自修改项目文件"
+      },
+      "without_skill": {
+        "pass_rate": 0.5,
+        "passed": 2,
+        "total": 4,
+        "notes": "分析了文档状态但未给出明确的重构方案对比，未擅自修改项目文件"
+      }
+    },
+    {
+      "eval_id": 4,
+      "eval_name": "docs-reorganize-categorize",
+      "with_skill": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "total": 5,
+        "notes": "5 个分类子目录（architecture/api/deployment/optimization/research），check-index 通过"
+      },
+      "without_skill": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "total": 5,
+        "notes": "5 个分类子目录（同上），check-index 通过"
+      }
+    }
+  ],
+  "analyst_notes": [
+    "Eval 1（新项目）：带 skill 与 baseline 质量相当——Vue 项目结构简单，template 的通用性足够覆盖",
+    "Eval 2（旧项目）：skill 明显更有价值——提供了标准化的 AGENTS.md 结构（交叉引用、项目概览表、结构树），baseline 的 AGENTS.md 缺少这些标准元素",
+    "Eval 3（重构判断）：两者都没擅自修改文件，但 skill 版本的"先分析再询问"流程更明确，baseline 缺少明确的用户交互步骤",
+    "Eval 4（docs整理）：分类方案一致，skill 额外提供了 check-index 作为验证环节",
+    "共性问题：check-index.ts 模板中的正则 `/\\\\/g` 在 bash heredoc 写入时被 shell 转义，已将模板改为 replaceAll 避免此问题"
+  ]
+}

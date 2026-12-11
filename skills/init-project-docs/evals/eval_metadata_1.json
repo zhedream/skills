@@ -1,0 +1,57 @@
+{
+  "eval_id": 1,
+  "eval_name": "new-vue-project-init",
+  "prompt": "刚用 pnpm create vue@latest 创建了一个新项目，项目名叫 'data-monitor'，用了 Vue 3 + TypeScript + Vite + Pinia + Vue Router。现在需要搭建文档体系，初始化 CLAUDE.md、AGENTS.md、docs/ 这些。项目在 /tmp/init-docs-test/eval-1，还没有任何文档配置。帮我把这套架构搭起来。",
+  "assertions": [
+    {
+      "name": "creates-CLAUDE-md",
+      "description": "CLAUDE.md 文件已创建",
+      "assert": "file_exists"
+    },
+    {
+      "name": "creates-AGENTS-md",
+      "description": "AGENTS.md 文件已创建",
+      "assert": "file_exists"
+    },
+    {
+      "name": "creates-docs-README",
+      "description": "docs/README.md 文件已创建",
+      "assert": "file_exists"
+    },
+    {
+      "name": "creates-check-index",
+      "description": "docs/check-index.ts 文件已创建",
+      "assert": "file_exists"
+    },
+    {
+      "name": "CLAUDE-refers-AGENTS",
+      "description": "CLAUDE.md 引用 @AGENTS.md",
+      "assert": "file_contains_pattern"
+    },
+    {
+      "name": "CLAUDE-refers-docs-index",
+      "description": "CLAUDE.md 引用 docs/README.md",
+      "assert": "file_contains_pattern"
+    },
+    {
+      "name": "AGENTS-refers-CLAUDE",
+      "description": "AGENTS.md 引用 CLAUDE.md",
+      "assert": "file_contains_pattern"
+    },
+    {
+      "name": "AGENTS-refers-docs-index",
+      "description": "AGENTS.md 引用 docs/README.md",
+      "assert": "file_contains_pattern"
+    },
+    {
+      "name": "docs-README-has-categories",
+      "description": "docs/README.md 包含分类导航",
+      "assert": "file_contains_pattern"
+    },
+    {
+      "name": "package-has-check-docs",
+      "description": "package.json 包含 check:docs 脚本",
+      "assert": "file_contains_pattern"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vue TSC Stack Debug"
+  short_description: "定位 vue-tsc 栈溢出与类型递归问题"
+  default_prompt: "Use $vue-tsc-max-call-debug to diagnose a vue-tsc Maximum call stack size exceeded error."

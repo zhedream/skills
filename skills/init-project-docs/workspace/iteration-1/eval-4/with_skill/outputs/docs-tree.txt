@@ -1,0 +1,14 @@
+# 整理后的 docs/ 目录结构
+
+```
+docs/README.md
+docs/api/API文档.md
+docs/architecture/数据库设计.md
+docs/architecture/架构设计.md
+docs/check-index.mjs
+docs/deployment/部署说明.md
+docs/optimization/性能优化.md
+docs/optimization/缓存方案.md
+docs/research/调研笔记-Pinia.md
+docs/research/调研笔记-Vue3.md
+```
