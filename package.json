@@ -1,0 +1,13 @@
+{
+  "name": "@zhedream/skills",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal cross-platform Agent Skills repository compatible with ~/.agents/skills and Vercel skills CLI",
+  "scripts": {
+    "skills:link": "node scripts/link-skills.mjs",
+    "skills:link:force": "node scripts/link-skills.mjs --force",
+    "skills:status": "node scripts/link-skills.mjs --status",
+    "skills:unlink": "node scripts/link-skills.mjs --unlink"
+  }
+}
